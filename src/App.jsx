@@ -18,15 +18,23 @@ const InstagramIcon = ({ className = 'w-5 h-5' }) => (
   </svg>
 );
 
+const PAPAS = [
+  { id: 'fuego', name: 'Fuego', tag: 'Intenso y picoso', emoji: '🔥' },
+  { id: 'habanero', name: 'Habanero', tag: 'Picor extremo', emoji: '🌶️' },
+  { id: 'jalapeno', name: 'Jalapeño', tag: 'Clásico crujiente', emoji: '🫑' },
+  { id: 'chipotle-limon', name: 'Chipotle Limón', tag: 'Ahumado y acidito', emoji: '🍋' },
+];
+
 const GOMITAS = [
   { id: 'gomitas-enchiladas', name: 'Gomitas Enchiladas', tag: 'Picosito', emoji: '🌶️' },
   { id: 'panditas-enchilados', name: 'Panditas Enchilados', tag: 'Clásico', emoji: '🧸' },
-  { id: 'panditas-normales', name: 'Panditas Normales', tag: 'Dulce', emoji: '🍬' },
+  { id: 'panditas', name: 'Panditas', tag: 'Dulce', emoji: '🍬' },
   { id: 'manguitos-enchilados', name: 'Manguitos Enchilados', tag: 'Favorito', emoji: '🥭' },
-  { id: 'gusanitos-normales', name: 'Gusanitos Normales', tag: 'Ácido/Dulce', emoji: '🐛' },
+  { id: 'gusanitos', name: 'Gusanitos ', tag: 'Ácido/Dulce', emoji: '🐛' },
   { id: 'pelon-pelo-rico', name: 'Pelón Pelo Rico', tag: 'Tamarindo', emoji: '🤎' },
+  { id: 'Aritos', name: 'Aritos', tag: 'Los más pedidos', emoji: '🍑' },
+  { id: 'Tiritas', name: 'Tiritas', tag: 'Popular', emoji: '🍒' },
 ];
-
 const SALSAS = [
   { id: 'chamoy-casa', name: 'Chamoy de la Casa', desc: 'Agridulce y espeso' },
   { id: 'salsa-picante', name: 'Salsa Picante', desc: 'El toque picoso exacto' },
@@ -34,6 +42,7 @@ const SALSAS = [
 ];
 
 export default function App() {
+  const [selectedChips, setSelectedChips] = useState('');
   const [selectedToppings, setSelectedToppings] = useState([]);
   const [selectedSauces, setSelectedSauces] = useState([]);
   const [copied, setCopied] = useState(false);
@@ -62,7 +71,9 @@ export default function App() {
     }
   };
 
-  const orderSummary = `¡Hola Just a Bite! 🍟✨ Quiero pedir un vaso con:\n• Toppings (${selectedToppings.length}/3): ${
+  const orderSummary = `¡Hola Just a Bite! 🍟✨ Quiero pedir un vaso con:\n• Papas: ${
+    selectedChips || 'Por definir'
+  }\n• Toppings (${selectedToppings.length}/3): ${
     selectedToppings.length ? selectedToppings.join(', ') : 'Por definir'
   }\n• Salsas: ${selectedSauces.length ? selectedSauces.join(', ') : 'Sin salsa'}`;
 
@@ -74,6 +85,8 @@ export default function App() {
       window.open('https://instagram.com/justabite.mx', '_blank');
     }, 900);
   };
+
+  const isOrderReady = selectedChips !== '' && selectedToppings.length > 0;
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#1C1917] font-sans selection:bg-[#E11D64] selection:text-white overflow-x-hidden">
@@ -121,8 +134,9 @@ export default function App() {
           </h1>
 
           <p className="text-stone-600 text-lg leading-relaxed max-w-md">
-            Crujientes, bañadas en nuestras salsas especiales y coronadas con{' '}
-            <strong className="text-stone-900">3 combinaciones de gomitas</strong> a tu elección.
+            Elige entre nuestros <strong className="text-stone-900">4 sabores de papas</strong>,
+            corónalas con <strong className="text-stone-900">3 combinaciones de gomitas</strong> y
+            báñalas en nuestras salsas especiales.
           </p>
 
           <div className="flex flex-wrap gap-4 pt-2">
@@ -130,7 +144,7 @@ export default function App() {
               href="#arma-tu-vaso"
               className="inline-flex items-center gap-2 bg-[#E11D64] hover:bg-[#c81757] text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-[#E11D64]/25 transition-all hover:-translate-y-0.5"
             >
-              Elegir mis 3 opciones <ArrowRight className="w-5 h-5" />
+              Armar mi combinación <ArrowRight className="w-5 h-5" />
             </a>
             <a
               href="https://instagram.com/justabite.mx"
@@ -165,7 +179,7 @@ export default function App() {
                 Edición Lanzamiento
               </span>
               <p className="font-serif text-2xl font-bold leading-snug">
-                3 Toppings + Todas las salsas que quieras
+                4 Sabores + 3 Toppings + Todas las salsas
               </p>
             </div>
           </div>
@@ -176,45 +190,80 @@ export default function App() {
             transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
             className="absolute -bottom-4 -left-4 bg-white px-4 py-3 rounded-2xl shadow-xl border border-stone-100 flex items-center gap-3"
           >
-            <span className="text-2xl">🔥</span>
+            <span className="text-2xl">🍟</span>
             <div>
-              <p className="text-xs text-stone-500 font-semibold">4 tipos de papas</p>
-              <p className="text-sm font-extrabold text-[#E11D64]">¡Próximamente a elegir!</p>
+              <p className="text-xs text-stone-500 font-semibold">4 sabores disponibles</p>
+              <p className="text-sm font-extrabold text-[#E11D64]">¡Elige tu favorito!</p>
             </div>
           </motion.div>
         </motion.div>
       </section>
 
-      {/* TEASER DE PAPAS (TENTATIVA) */}
-      <section className="max-w-5xl mx-auto px-6 py-6">
-        <div className="bg-white border border-dashed border-[#E11D64]/40 rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#E11D64]/10 flex items-center justify-center text-2xl shrink-0">
-              🍟
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-bold text-stone-900">Base de Papas Crujientes</h3>
-                <span className="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
-                  4 variedades en camino
-                </span>
-              </div>
-              <p className="text-sm text-stone-500">
-                Por lanzamiento servimos nuestra base especial de la casa. Muy pronto podrás elegir entre 4 estilos distintos.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CONFIGURADOR INTERACTIVO */}
-      <section id="arma-tu-vaso" className="max-w-5xl mx-auto px-6 py-14 space-y-12">
-        {/* PASO 1: 3 GOMITAS */}
+      <section id="arma-tu-vaso" className="max-w-5xl mx-auto px-6 py-10 space-y-14">
+        {/* PASO 1: SABOR DE PAPAS */}
         <div>
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-widest text-[#E11D64]">
                 Paso 1
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-black text-stone-900">
+                Elige tus papas
+              </h2>
+            </div>
+
+            <div className="bg-white px-4 py-2 rounded-full border border-stone-200 font-bold text-sm flex items-center gap-2 shadow-sm">
+              <span>Sabor:</span>
+              <span className="text-[#E11D64] text-base">
+                {selectedChips || 'Elige 1'}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PAPAS.map((chip) => {
+              const isSelected = selectedChips === chip.name;
+              return (
+                <motion.button
+                  key={chip.id}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => setSelectedChips(chip.name)}
+                  className={`relative p-5 rounded-3xl border-2 text-left transition-all flex items-center justify-between ${
+                    isSelected
+                      ? 'border-[#E11D64] bg-[#E11D64]/5 shadow-md shadow-[#E11D64]/10'
+                      : 'border-stone-200 bg-white hover:border-[#E11D64]/50'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl">{chip.emoji}</span>
+                    <div>
+                      <p className="font-bold text-stone-900 leading-tight">{chip.name}</p>
+                      <span className="text-xs text-stone-500 font-medium">{chip.tag}</span>
+                    </div>
+                  </div>
+
+                  <div
+                    className={`w-6 h-6 rounded-full flex items-center justify-center border shrink-0 transition-colors ${
+                      isSelected
+                        ? 'bg-[#E11D64] border-[#E11D64] text-white'
+                        : 'border-stone-300 bg-white'
+                    }`}
+                  >
+                    {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* PASO 2: 3 GOMITAS */}
+        <div>
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-widest text-[#E11D64]">
+                Paso 2
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-black text-stone-900">
                 Elige tus 3 complementos
@@ -269,12 +318,12 @@ export default function App() {
           </div>
         </div>
 
-        {/* PASO 2: SALSAS */}
+        {/* PASO 3: SALSAS */}
         <div>
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-widest text-[#E11D64]">
-                Paso 2
+                Paso 3
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-black text-stone-900">
                 Báñalo en salsa
@@ -336,21 +385,21 @@ export default function App() {
               Tu combinación lista
             </span>
             <h3 className="font-serif text-2xl font-bold">
-              {selectedToppings.length > 0
-                ? selectedToppings.join(' + ')
-                : 'Selecciona hasta 3 gomitas arriba'}
+              {selectedChips ? `Papas ${selectedChips}` : 'Elige tus papas'}
+              {selectedToppings.length > 0 ? ` + ${selectedToppings.join(' + ')}` : ''}
             </h3>
             <p className="text-sm text-stone-400">
-              Salsas:{' '}
-              <span className="text-stone-200 font-medium">
-                {selectedSauces.length > 0 ? selectedSauces.join(', ') : 'Ninguna seleccionada'}
-              </span>
+              {selectedToppings.length === 0
+                ? 'Selecciona tus papas y hasta 3 gomitas arriba'
+                : `Salsas: ${
+                    selectedSauces.length > 0 ? selectedSauces.join(', ') : 'Ninguna seleccionada'
+                  }`}
             </p>
           </div>
 
           <button
             onClick={handleOrderInstagram}
-            disabled={selectedToppings.length === 0}
+            disabled={!isOrderReady}
             className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2.5 bg-[#E11D64] hover:bg-[#ff2674] disabled:bg-stone-700 disabled:text-stone-400 text-white font-bold px-7 py-4 rounded-2xl transition-all shadow-lg shadow-[#E11D64]/30 cursor-pointer"
           >
             {copied ? (
